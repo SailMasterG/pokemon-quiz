@@ -1,0 +1,31 @@
+{% extends "quizz/base.html" %}
+{% load static%}
+{% block titulo %}Results{% endblock titulo %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<h2>You got {{ score }} correct answers!</h2>
+<p>{{ description }}</p>
+<div class='reset-container'> 
+<a href="{% url 'home' %}" class="btn">Restart</a>
+{% if score == 0 %}
+    <img src="{% static "img/triste.png" %}" alt="" srcset="" class="full-w" style="width: 100%; height: 100%; max-width:250px;">
+{% else %}
+    <img src="{% static "img/pokemons_celebrating.png" %}" alt="" srcset="" class="full-w">
+{% endif %}
+</div>
+
+<!-- Importing Confetti library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        {% if score > 0 %}
+        confetti({
+            particleCount: 150, // Amount of confetti
+            spread: 80,         // Spread of the confetti
+            origin: { y: 0.6 }  // Screen height origin (0 is top, 1 is bottom)
+        });
+        {% endif %}
+    });
+</script>
+{% endblock content %}

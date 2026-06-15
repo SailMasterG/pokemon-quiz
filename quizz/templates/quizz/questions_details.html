@@ -1,0 +1,31 @@
+
+   {% extends "quizz/base.html" %}
+   {% load static %}
+   {% block titulo %}Quiz Pokemon{% endblock titulo %}
+
+   {% block content %}  
+   <h2>Pokémon Question {{question_number}} of {{nb_questions}}</h2>
+   <div class="question-container">
+        <p class="question">{{question.label}}</p>
+        <form action="" method="POST">
+            {% csrf_token %}
+    <ul class="options">
+        {% for option in options %}
+        <label for="{{option.id}}">
+            {% if forloop.first %}
+            <input type="radio" name="option" id="{{option.id}}" value="{{option.id}}" checked>
+            
+            {% else %}
+            <input type="radio" name="option" id="{{option.id}}" value="{{option.id}}">
+            {% endif %}
+            {{option.respuestas}}
+        </label>
+        {% endfor %}
+    </ul>
+    <div class="btn-response">
+        <button type="submit" class="btn">Submit</button>
+        <img src="{% static "img/rotom_dex_cartoon.png" %}" alt="" srcset="">
+    </div>
+</form>
+    </div>
+    {% endblock %}

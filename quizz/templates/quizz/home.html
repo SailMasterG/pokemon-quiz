@@ -1,0 +1,12 @@
+{% extends "quizz/base.html" %}
+{% load static %}
+{% block titulo %}Quiz Pokemon{% endblock titulo %}
+
+{% block content %}
+    <h1>Do you know the Pokémon world?</h1>
+    <p class="description">Embark on this exciting adventure and prove your Pokémon knowledge. Answer all the questions in this quiz and validate your skills as a true Pokémon Trainer!</p>
+    <div class="btn-start">
+        <a href="{% url 'questions_details' question_id=question.id %}" class="btn"> Start Adventure</a>
+        <img src="{% static 'img/profesor_oaks.png' %}" alt="" srcset="" class="img-profesor">
+    </div>
+{% endblock content %}
